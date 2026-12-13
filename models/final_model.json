@@ -1,0 +1,37 @@
+{
+    "model": "Normal Equation",
+    "target": "average_speed",
+    "features": [
+        "road_gradient",
+        "rider_weight"
+    ],
+    "standardization": {
+        "means": [
+            0.2542,
+            71.7023294047619
+        ],
+        "standard_deviations": [
+            2.079318186398059,
+            9.476093603248556
+        ]
+    },
+    "standardized_coefficients": [
+        29.74589440476191,
+        -5.767472568978996,
+        0.25399208782583116
+    ],
+    "original_unit_coefficients": {
+        "intercept": 28.529106765690422,
+        "road_gradient": -2.773732566139777,
+        "rider_weight": 0.02680345915312177
+    },
+    "test_metrics": {
+        "MSE": 41.88568436338862,
+        "RMSE": 6.471915046057744,
+        "MAE": 4.9970002969162115,
+        "R2": 0.49609685086349153,
+        "Adjusted_R2": 0.48967770246684816
+    },
+    "training_observations": 840,
+    "testing_observations": 160
+}
