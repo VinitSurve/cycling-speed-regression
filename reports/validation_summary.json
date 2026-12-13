@@ -1,0 +1,417 @@
+{
+  "status": "PASSED",
+  "errors": [],
+  "counts": {
+    "total": 1000,
+    "real": 800,
+    "synthetic": 200,
+    "train_total": 840,
+    "train_real": 640,
+    "train_synthetic": 200,
+    "test_real_only": 160,
+    "unique_real_athletes": 800
+  },
+  "missing_values": {
+    "required_all": {
+      "observation_id": 0,
+      "road_gradient": 0,
+      "rider_weight": 0,
+      "average_speed": 0,
+      "data_source": 0,
+      "data_type": 0,
+      "source_reference": 0,
+      "athlete_id": 0,
+      "sport": 0,
+      "segment_distance_m": 0,
+      "segment_duration_s": 0,
+      "elevation_change_m": 0,
+      "ride_athlete_weight_source": 0,
+      "license": 0,
+      "split": 0
+    },
+    "real_only_metadata": {
+      "activity_id": 0,
+      "gradient_residual_std_m": 0,
+      "osf_sha256": 0
+    }
+  },
+  "duplicates": {
+    "observation_id": 0,
+    "real_athlete_id": 0,
+    "real_athlete_activity": 0,
+    "exact_feature_triplets": 0
+  },
+  "range_and_unit_checks": {
+    "road_gradient_out_of_bounds": 0,
+    "rider_weight_out_of_bounds": 0,
+    "real_default_75kg_present": 0,
+    "average_speed_out_of_bounds": 0,
+    "segment_distance_out_of_bounds": 0,
+    "segment_duration_out_of_bounds": 0,
+    "max_speed_unit_mismatch_kmh": 0.000189,
+    "max_ols_vs_net_gradient_diff_pct": 0.9154
+  },
+  "provenance_and_leakage": {
+    "test_non_real_rows": 0,
+    "train_test_athlete_overlap": 0,
+    "invalid_real_source_ref": 0,
+    "invalid_real_license": 0,
+    "invalid_real_sha256": 0,
+    "invalid_synth_source_ref": 0,
+    "invalid_real_weight_source": 0,
+    "invalid_synth_weight_source": 0
+  },
+  "outliers_retained": {
+    "road_gradient": {
+      "iqr_outlier_count": 141,
+      "iqr_real_count": 122,
+      "iqr_synthetic_count": 19,
+      "z_gt_3_count": 27,
+      "min": -8.7754,
+      "max": 14.1801,
+      "sample_records": [
+        {
+          "observation_id": "OBS_0005",
+          "data_type": "real",
+          "road_gradient": 14.1801,
+          "rider_weight": 76.0,
+          "average_speed": 9.1649,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0010",
+          "data_type": "real",
+          "road_gradient": -4.6644,
+          "rider_weight": 74.0,
+          "average_speed": 54.8019,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0019",
+          "data_type": "real",
+          "road_gradient": -2.6321,
+          "rider_weight": 84.5,
+          "average_speed": 42.7087,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0030",
+          "data_type": "real",
+          "road_gradient": 2.8693,
+          "rider_weight": 74.0,
+          "average_speed": 22.2734,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0033",
+          "data_type": "real",
+          "road_gradient": 2.6463,
+          "rider_weight": 67.1317,
+          "average_speed": 24.5681,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0046",
+          "data_type": "real",
+          "road_gradient": 5.0391,
+          "rider_weight": 57.0,
+          "average_speed": 15.021,
+          "sport": "Vuelta ciclista por la ma\u00f1ana"
+        },
+        {
+          "observation_id": "OBS_0051",
+          "data_type": "real",
+          "road_gradient": 6.3296,
+          "rider_weight": 61.0,
+          "average_speed": 15.5374,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0054",
+          "data_type": "real",
+          "road_gradient": 9.2147,
+          "rider_weight": 74.49,
+          "average_speed": 8.4272,
+          "sport": "Bike"
+        }
+      ]
+    },
+    "rider_weight": {
+      "iqr_outlier_count": 8,
+      "iqr_real_count": 8,
+      "iqr_synthetic_count": 0,
+      "z_gt_3_count": 5,
+      "min": 45.5,
+      "max": 115.287,
+      "sample_records": [
+        {
+          "observation_id": "OBS_0048",
+          "data_type": "real",
+          "road_gradient": 1.1565,
+          "rider_weight": 115.287,
+          "average_speed": 30.8258,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0088",
+          "data_type": "real",
+          "road_gradient": 0.6281,
+          "rider_weight": 105.0,
+          "average_speed": 28.2207,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0124",
+          "data_type": "real",
+          "road_gradient": 0.1679,
+          "rider_weight": 98.0,
+          "average_speed": 35.8931,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0186",
+          "data_type": "real",
+          "road_gradient": 0.0044,
+          "rider_weight": 100.0,
+          "average_speed": 18.2,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0342",
+          "data_type": "real",
+          "road_gradient": -0.2716,
+          "rider_weight": 99.0192,
+          "average_speed": 26.1182,
+          "sport": "Celebrating my 52nd birthday."
+        },
+        {
+          "observation_id": "OBS_0405",
+          "data_type": "real",
+          "road_gradient": -0.2802,
+          "rider_weight": 99.2,
+          "average_speed": 36.5091,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0473",
+          "data_type": "real",
+          "road_gradient": -0.2356,
+          "rider_weight": 104.0,
+          "average_speed": 27.7319,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0679",
+          "data_type": "real",
+          "road_gradient": -0.7618,
+          "rider_weight": 112.0,
+          "average_speed": 40.8863,
+          "sport": "Unspecified"
+        }
+      ]
+    },
+    "average_speed": {
+      "iqr_outlier_count": 33,
+      "iqr_real_count": 26,
+      "iqr_synthetic_count": 7,
+      "z_gt_3_count": 6,
+      "min": 5.5788,
+      "max": 72.072,
+      "sample_records": [
+        {
+          "observation_id": "OBS_0005",
+          "data_type": "real",
+          "road_gradient": 14.1801,
+          "rider_weight": 76.0,
+          "average_speed": 9.1649,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0010",
+          "data_type": "real",
+          "road_gradient": -4.6644,
+          "rider_weight": 74.0,
+          "average_speed": 54.8019,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0052",
+          "data_type": "real",
+          "road_gradient": -0.6115,
+          "rider_weight": 70.9,
+          "average_speed": 51.4955,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0054",
+          "data_type": "real",
+          "road_gradient": 9.2147,
+          "rider_weight": 74.49,
+          "average_speed": 8.4272,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0097",
+          "data_type": "real",
+          "road_gradient": -5.7487,
+          "rider_weight": 80.0,
+          "average_speed": 52.5391,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0133",
+          "data_type": "real",
+          "road_gradient": -1.7891,
+          "rider_weight": 68.0,
+          "average_speed": 56.5086,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0140",
+          "data_type": "real",
+          "road_gradient": 8.9026,
+          "rider_weight": 72.0,
+          "average_speed": 7.3715,
+          "sport": "Bike"
+        },
+        {
+          "observation_id": "OBS_0189",
+          "data_type": "real",
+          "road_gradient": -0.6325,
+          "rider_weight": 66.4,
+          "average_speed": 52.487,
+          "sport": "Road"
+        }
+      ]
+    }
+  },
+  "distribution_comparison": {
+    "road_gradient": {
+      "real": {
+        "mean": 0.2804,
+        "std": 2.2088,
+        "median": 0.004,
+        "q05": -2.5062,
+        "q25": -0.496,
+        "q75": 0.7535,
+        "q95": 5.1472
+      },
+      "synthetic": {
+        "mean": 0.2475,
+        "std": 1.9783,
+        "median": 0.1103,
+        "q05": -1.9224,
+        "q25": -0.3679,
+        "q75": 0.7354,
+        "q95": 2.5271
+      },
+      "ks_stat": 0.0875,
+      "ks_pvalue": 0.1666,
+      "mannwhitney_pvalue": 0.3164
+    },
+    "rider_weight": {
+      "real": {
+        "mean": 71.9018,
+        "std": 9.3524,
+        "median": 71.0,
+        "q05": 58.5127,
+        "q25": 65.0,
+        "q75": 78.0,
+        "q95": 88.31
+      },
+      "synthetic": {
+        "mean": 71.4995,
+        "std": 9.3235,
+        "median": 70.97,
+        "q05": 57.7105,
+        "q25": 64.4,
+        "q75": 77.76,
+        "q95": 86.7675
+      },
+      "ks_stat": 0.0525,
+      "ks_pvalue": 0.7581,
+      "mannwhitney_pvalue": 0.7778
+    },
+    "average_speed": {
+      "real": {
+        "mean": 29.6411,
+        "std": 8.6748,
+        "median": 29.4148,
+        "q05": 15.0387,
+        "q25": 24.4867,
+        "q75": 34.3011,
+        "q95": 44.1772
+      },
+      "synthetic": {
+        "mean": 30.1468,
+        "std": 9.6311,
+        "median": 30.5336,
+        "q05": 15.1227,
+        "q25": 24.2407,
+        "q75": 36.3289,
+        "q95": 44.1917
+      },
+      "ks_stat": 0.0787,
+      "ks_pvalue": 0.2659,
+      "mannwhitney_pvalue": 0.4287
+    }
+  },
+  "correlations": {
+    "real": {
+      "road_gradient": {
+        "road_gradient": 1.0,
+        "rider_weight": -0.017,
+        "average_speed": -0.675
+      },
+      "rider_weight": {
+        "road_gradient": -0.017,
+        "rider_weight": 1.0,
+        "average_speed": 0.018
+      },
+      "average_speed": {
+        "road_gradient": -0.675,
+        "rider_weight": 0.018,
+        "average_speed": 1.0
+      }
+    },
+    "synthetic": {
+      "road_gradient": {
+        "road_gradient": 1.0,
+        "rider_weight": 0.0001,
+        "average_speed": -0.6327
+      },
+      "rider_weight": {
+        "road_gradient": 0.0001,
+        "rider_weight": 1.0,
+        "average_speed": 0.1028
+      },
+      "average_speed": {
+        "road_gradient": -0.6327,
+        "rider_weight": 0.1028,
+        "average_speed": 1.0
+      }
+    }
+  },
+  "baseline_ols_on_real_test": {
+    "real_only_train": {
+      "n_train": 640,
+      "n_test_real": 160,
+      "intercept": 29.9792,
+      "coef_road_gradient": -2.6964,
+      "coef_rider_weight": 0.0046,
+      "test_r2": 0.4976,
+      "test_rmse_kmh": 6.4624,
+      "test_mae_kmh": 4.9796
+    },
+    "combined_train": {
+      "n_train": 840,
+      "n_test_real": 160,
+      "intercept": 28.5291,
+      "coef_road_gradient": -2.7737,
+      "coef_rider_weight": 0.0268,
+      "test_r2": 0.4961,
+      "test_rmse_kmh": 6.4719,
+      "test_mae_kmh": 4.997
+    }
+  }
+}
