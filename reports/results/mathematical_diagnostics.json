@@ -1,0 +1,210 @@
+{
+  "training_bivariate_summary": {
+    "columns": [
+      "road_gradient",
+      "rider_weight",
+      "average_speed"
+    ],
+    "summary_stats": {
+      "road_gradient": {
+        "mean": 0.2542,
+        "variance": 4.328717355232419,
+        "std": 2.080556981971996,
+        "min": -8.7754,
+        "max": 11.4987
+      },
+      "rider_weight": {
+        "mean": 71.7023294047619,
+        "variance": 89.90337780825233,
+        "std": 9.481739176345885,
+        "min": 45.5,
+        "max": 115.287
+      },
+      "average_speed": {
+        "mean": 29.745894404761902,
+        "variance": 77.86196327878868,
+        "std": 8.823942615338604,
+        "min": 5.5788,
+        "max": 72.072
+      }
+    },
+    "covariance_matrix": [
+      [
+        4.328717355232419,
+        -1.0108523238140643,
+        -12.033798636793803
+      ],
+      [
+        -1.0108523238140643,
+        89.90337780825236,
+        5.2135555249323025
+      ],
+      [
+        -12.033798636793803,
+        5.2135555249323025,
+        77.86196327878866
+      ]
+    ],
+    "correlation_matrix": [
+      [
+        0.9999999999999998,
+        -0.051241294716831164,
+        -0.6554815172820012
+      ],
+      [
+        -0.051241294716831164,
+        0.9999999999999999,
+        0.06231366906386677
+      ],
+      [
+        -0.6554815172820012,
+        0.06231366906386677,
+        0.9999999999999998
+      ]
+    ],
+    "information_gain_on_target": {
+      "road_gradient": {
+        "target_entropy_bits": 2.321928094887362,
+        "conditional_entropy_bits": 2.071453647378601,
+        "information_gain_bits": 0.25047444750876124,
+        "normalized_information_gain": 0.10787347293840806
+      },
+      "rider_weight": {
+        "target_entropy_bits": 2.321928094887362,
+        "conditional_entropy_bits": 2.3019795709588777,
+        "information_gain_bits": 0.019948523928484452,
+        "normalized_information_gain": 0.008591361624164405
+      }
+    }
+  },
+  "design_matrix_algebra": {
+    "raw_with_intercept": {
+      "shape": [
+        840,
+        3
+      ],
+      "transpose_shape": [
+        3,
+        840
+      ],
+      "gram_shape": [
+        3,
+        3
+      ],
+      "rank": 3,
+      "is_full_column_rank": true,
+      "gram_determinant": 229507367978.555,
+      "condition_number": 553.3687370867602,
+      "singular_values": [
+        2096.4089185700213,
+        60.319945261406,
+        3.7884484215835537
+      ]
+    },
+    "standardized_with_intercept": {
+      "shape": [
+        840,
+        3
+      ],
+      "transpose_shape": [
+        3,
+        840
+      ],
+      "gram_shape": [
+        3,
+        3
+      ],
+      "rank": 3,
+      "is_full_column_rank": true,
+      "gram_determinant": 591147754.7198399,
+      "condition_number": 1.0526241249702433,
+      "singular_values": [
+        29.716034182948068,
+        28.982753492378876,
+        28.230432381348006
+      ]
+    }
+  },
+  "svd_verification": {
+    "singular_values": [
+      29.716034182948068,
+      28.982753492378876,
+      28.230432381348006
+    ],
+    "pseudoinverse_shape": [
+      3,
+      840
+    ],
+    "max_reconstruction_error": 2.220446049250313e-15,
+    "svd_coefficients": [
+      29.745894404761906,
+      -5.7674725689790005,
+      0.25399208782582994
+    ],
+    "normal_equation_coefficients": [
+      29.74589440476191,
+      -5.767472568978996,
+      0.25399208782583116
+    ],
+    "max_abs_coef_diff_vs_normal_eq": 4.440892098500626e-15
+  },
+  "residual_analysis_test": {
+    "count": 160,
+    "mean": 0.2981914941704228,
+    "std": 6.485340310235487,
+    "variance": 42.05963893956532,
+    "min": -17.442055531761284,
+    "q25": -3.4574079211015176,
+    "median": -0.3957943107495545,
+    "q75": 4.293220041689477,
+    "iqr": 7.750627962790994,
+    "max": 19.36989051615877,
+    "skewness": 0.2822042229035314,
+    "excess_kurtosis": 0.3858268514975123,
+    "corr_predicted_vs_residual": -0.091921187851946
+  },
+  "monte_carlo_coefficient_uncertainty": {
+    "n_simulations": 1000,
+    "seed": 42,
+    "beta_mean": [
+      29.75049767458203,
+      -5.770852730642933,
+      0.2565485652919107
+    ],
+    "beta_std": [
+      0.23675690646791014,
+      0.23321190374780423,
+      0.2289939442942718
+    ],
+    "beta_ci95_lower": [
+      29.311736404154153,
+      -6.216177085794589,
+      -0.18865217471548912
+    ],
+    "beta_ci95_upper": [
+      30.22060677914834,
+      -5.308088765521469,
+      0.6810023811926943
+    ]
+  },
+  "gd_convergence_summary": {
+    "Batch GD": {
+      "epochs": 1000,
+      "initial_train_mse": 788.0692529155799,
+      "final_train_mse": 44.290892684439,
+      "abs_mse_diff_vs_normal_eq": 7.105427357601002e-15
+    },
+    "SGD": {
+      "epochs": 100,
+      "initial_train_mse": 45.096055110927566,
+      "final_train_mse": 44.29597258395175,
+      "abs_mse_diff_vs_normal_eq": 0.00507989951274368
+    },
+    "Mini-batch GD": {
+      "epochs": 1000,
+      "initial_train_mse": 349.9358886327819,
+      "final_train_mse": 44.29331652351329,
+      "abs_mse_diff_vs_normal_eq": 0.0024238390742823412
+    }
+  }
+}
