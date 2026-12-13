@@ -17,7 +17,8 @@ ACADEMIC_CSS = """
     margin: 0.45rem 0 0.85rem 0;
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid #cbd5e1;
+    border: 1px solid light-dark(#cbd5e1, rgba(255, 255, 255, 0.16));
+    background: light-dark(#ffffff, rgba(255, 255, 255, 0.03));
   }
   table.acad-table {
     width: 100%;
@@ -27,23 +28,24 @@ ACADEMIC_CSS = """
     font-variant-numeric: tabular-nums;
   }
   table.acad-table thead th {
-    background: #0f2942;
+    background: light-dark(#0f2942, #163a5f);
     color: #ffffff;
     text-align: left;
     padding: 0.5rem 0.65rem;
     font-weight: 600;
-    border-bottom: 1px solid #0f2942;
+    border-bottom: 1px solid light-dark(#0f2942, #2563eb);
   }
   table.acad-table tbody td {
     padding: 0.45rem 0.65rem;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid light-dark(#e2e8f0, rgba(255, 255, 255, 0.10));
     vertical-align: top;
     white-space: normal;
     overflow-wrap: break-word;
-    color: #1e293b;
+    color: light-dark(#1e293b, #e2e8f0);
+    background: transparent;
   }
   table.acad-table tbody tr:nth-child(even) td {
-    background: #f8fafc;
+    background: light-dark(#f8fafc, rgba(255, 255, 255, 0.04));
   }
   .acad-banner {
     background: linear-gradient(135deg, #0f2942 0%, #1d4e78 100%);
@@ -73,43 +75,53 @@ ACADEMIC_CSS = """
     color: #e2e8f0;
   }
   .acad-box {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #1d5b8f;
+    background: light-dark(#f8fafc, rgba(56, 189, 248, 0.09));
+    border: 1px solid light-dark(#cbd5e1, rgba(56, 189, 248, 0.26));
+    border-left: 4px solid light-dark(#1d5b8f, #38bdf8);
     border-radius: 0 8px 8px 0;
     padding: 0.85rem 1rem;
     margin: 0.65rem 0;
-    color: #1e293b;
+    color: light-dark(#1e293b, #e2e8f0);
   }
   .acad-box.warn {
-    background: #fffbeb;
-    border-color: #fde68a;
-    border-left-color: #d97706;
+    background: light-dark(#fffbeb, rgba(245, 158, 11, 0.12));
+    border-color: light-dark(#fde68a, rgba(245, 158, 11, 0.32));
+    border-left-color: light-dark(#d97706, #fbbf24);
   }
   .acad-box.viva {
-    background: #ecfdf5;
-    border-color: #bbf7d0;
-    border-left-color: #15803d;
+    background: light-dark(#ecfdf5, rgba(34, 197, 94, 0.12));
+    border-color: light-dark(#bbf7d0, rgba(34, 197, 94, 0.32));
+    border-left-color: light-dark(#15803d, #4ade80);
   }
   .acad-box-title {
     font-weight: 700;
     font-size: 0.9rem;
-    color: #0f2942;
+    color: light-dark(#0f2942, #7dd3fc);
     margin-bottom: 0.25rem;
   }
-  .acad-box.warn .acad-box-title { color: #92400e; }
-  .acad-box.viva .acad-box-title { color: #166534; }
+  .acad-box.warn .acad-box-title {
+    color: light-dark(#92400e, #fcd34d);
+  }
+  .acad-box.viva .acad-box-title {
+    color: light-dark(#166534, #86efac);
+  }
+  .acad-box code {
+    background: light-dark(#e2e8f0, rgba(255, 255, 255, 0.15));
+    color: light-dark(#0f172a, #f8fafc);
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+  }
   .eq-panel {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
+    background: light-dark(#f8fafc, rgba(255, 255, 255, 0.04));
+    border: 1px solid light-dark(#cbd5e1, rgba(255, 255, 255, 0.15));
     border-radius: 8px;
     padding: 0.75rem 1rem;
     margin: 0.5rem 0 0.9rem 0;
   }
   div[data-testid="stMetric"] {
-    background: #f8fafc;
-    border: 1px solid #d6dfe8;
-    border-top: 3px solid #1d5b8f;
+    background: light-dark(#f8fafc, rgba(255, 255, 255, 0.05));
+    border: 1px solid light-dark(#d6dfe8, rgba(255, 255, 255, 0.15));
+    border-top: 3px solid light-dark(#1d5b8f, #38bdf8);
     border-radius: 8px;
     padding: 0.7rem 0.85rem;
   }
