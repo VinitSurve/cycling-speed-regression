@@ -19,6 +19,7 @@ dependencies = [
     "requests>=2.34.2",
     "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
+    "streamlit>=1.68.0",
 ]
 
 [project.scripts]
