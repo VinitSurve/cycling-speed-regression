@@ -109,6 +109,14 @@ def fit_svd_pseudoinverse(
     return beta
 
 
+def _check_diverged(beta: np.ndarray, solver_name: str, epoch: int) -> None:
+    """Fail cleanly with FloatingPointError before float64 squaring overflows."""
+    if not np.all(np.isfinite(beta)) or float(np.max(np.abs(beta))) > 1e100:
+        raise FloatingPointError(
+            f"{solver_name} diverged at epoch {epoch + 1}; reduce learning_rate."
+        )
+
+
 def fit_batch_gradient_descent(
     X: np.ndarray,
     y: np.ndarray,
@@ -129,10 +137,7 @@ def fit_batch_gradient_descent(
         gradients = (2.0 / n_samples) * (X_arr.T @ errors)
 
         beta = beta - learning_rate * gradients
-        if not np.all(np.isfinite(beta)):
-            raise FloatingPointError(
-                f"Batch GD diverged at epoch {epoch + 1}; reduce learning_rate."
-            )
+        _check_diverged(beta, "Batch GD", epoch)
 
         history.append(mean_squared_error(y_arr, predict(X_arr, beta)))
 
@@ -164,10 +169,7 @@ def fit_stochastic_gradient_descent(
             error = prediction - y_arr[index]
             gradient = 2.0 * X_arr[index] * error
             beta = beta - current_rate * gradient
-            if not np.all(np.isfinite(beta)):
-                raise FloatingPointError(
-                    f"SGD diverged at epoch {epoch + 1}; reduce learning_rate."
-                )
+            _check_diverged(beta, "SGD", epoch)
 
         history.append(mean_squared_error(y_arr, predict(X_arr, beta)))
 
@@ -206,10 +208,7 @@ def fit_mini_batch_gradient_descent(
             gradients = (2.0 / len(batch_indices)) * (X_batch.T @ errors)
 
             beta = beta - learning_rate * gradients
-            if not np.all(np.isfinite(beta)):
-                raise FloatingPointError(
-                    f"Mini-batch GD diverged at epoch {epoch + 1}; reduce learning_rate."
-                )
+            _check_diverged(beta, "Mini-batch GD", epoch)
 
         history.append(mean_squared_error(y_arr, predict(X_arr, beta)))
 
