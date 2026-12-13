@@ -6,15 +6,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-import matplotlib
 import numpy as np
 import pandas as pd
 from scipy import stats
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 from cycling_speed_gradient.config import (
     EXCLUDED_DEFAULT_WEIGHT_KG,
@@ -393,66 +389,13 @@ def run_validation(
 
 def _save_diagnostic_figures(df: pd.DataFrame, figures_dir: Path) -> None:
     """Create distribution comparison and speed-vs-gradient diagnostic plots."""
-    real = df[df["data_type"] == "real"]
-    synth = df[df["data_type"] == "synthetic"]
-
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
-    specs = [
-        ("road_gradient", "Road Gradient (%)"),
-        ("rider_weight", "Rider Weight (kg)"),
-        ("average_speed", "Average Speed (km/h)"),
-    ]
-    for ax, (col, label) in zip(axes, specs):
-        ax.hist(
-            real[col],
-            bins=28,
-            density=True,
-            alpha=0.55,
-            label=f"Real (n={len(real)})",
-            color="#1f77b4",
-        )
-        ax.hist(
-            synth[col],
-            bins=22,
-            density=True,
-            alpha=0.55,
-            label=f"Synthetic (n={len(synth)})",
-            color="#ff7f0e",
-        )
-        ax.set_xlabel(label)
-        ax.set_ylabel("Density")
-        ax.legend(frameon=False)
-    fig.suptitle("Real vs. Synthetic Marginal Distributions", fontsize=12)
-    fig.tight_layout()
-    fig.savefig(figures_dir / "real_vs_synthetic_distributions.png", dpi=150)
-    plt.close(fig)
-
-    fig, ax = plt.subplots(figsize=(8, 5.5))
-    ax.scatter(
-        real["road_gradient"],
-        real["average_speed"],
-        alpha=0.45,
-        s=18,
-        label=f"Real (n={len(real)})",
-        color="#1f77b4",
+    from cycling_speed_gradient.visualize import (
+        plot_real_vs_synthetic_distributions,
+        plot_speed_vs_gradient_scatter,
     )
-    ax.scatter(
-        synth["road_gradient"],
-        synth["average_speed"],
-        alpha=0.55,
-        s=22,
-        marker="^",
-        label=f"Synthetic (n={len(synth)})",
-        color="#ff7f0e",
-    )
-    ax.set_xlabel("Road Gradient (%)")
-    ax.set_ylabel("Average Speed (km/h)")
-    ax.set_title("Average Speed vs. Road Gradient by Data Type")
-    ax.legend(frameon=False)
-    ax.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(figures_dir / "speed_vs_gradient_scatter.png", dpi=150)
-    plt.close(fig)
+
+    plot_real_vs_synthetic_distributions(df, figures_dir)
+    plot_speed_vs_gradient_scatter(df, figures_dir)
 
 
 if __name__ == "__main__":
